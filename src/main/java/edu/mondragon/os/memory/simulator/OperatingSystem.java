@@ -66,6 +66,31 @@ public class OperatingSystem implements API {
     }
 
     @Override
+<<<<<<< HEAD
+=======
+    public void alloc(Program program, int section, int size) {
+        try {
+            memoryManager.alloc(program, section, size);
+        } catch (MemoryManagerException e) {
+            handleMemoryManagerException(program, e);
+        } catch (Exception e) {
+            handleOtherException(program, e);
+        }
+    }
+
+    @Override
+    public void free(Program program, int section) {
+        try {
+            memoryManager.free(program, section);
+        } catch (MemoryManagerException e) {
+            handleMemoryManagerException(program, e);
+        } catch (Exception e) {
+            handleOtherException(program, e);
+        }
+    }
+
+    @Override
+>>>>>>> 09e635e (add dynamic memory)
     public void sleep(Program program) {
 
         System.out.println(program.getName() + " sleeping");

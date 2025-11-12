@@ -13,8 +13,8 @@ public class App {
     public static void main(String[] args) {
 
         Random rand = new Random();
-        Memory mainMemory = new Memory(4000, 4, "Main");
-        Memory secondaryMemory = new Memory(10000, 1, "Secondary");
+        Memory mainMemory = new Memory(4_000, 4, "Main");
+        Memory secondaryMemory = new Memory(10_000, 1, "Secondary");
         OperatingSystem os = new OperatingSystem(mainMemory, secondaryMemory);
 
         try {

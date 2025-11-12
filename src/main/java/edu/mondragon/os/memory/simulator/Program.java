@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.Set;
 import java.util.function.Supplier;
 
 enum ProgramType {
@@ -46,7 +45,8 @@ public class Program extends Thread {
                 Thread.sleep(rand.nextInt(1000));
                 int action = rand.nextInt(150);
                 if (action < 80) {
-                    int section = rand.nextInt(section_sizes.size());
+                    List<Integer> keys = new ArrayList<>(section_sizes.keySet());
+                    int section = keys.get(rand.nextInt(keys.size()));
                     int logical_address;
                     if (programType == ProgramType.BENIGN) {
                         logical_address = rand.nextInt(section_sizes.get(section));
@@ -67,9 +67,14 @@ public class Program extends Thread {
                     List<Integer> keys = new ArrayList<>(section_sizes.keySet());
                     int section = keys.get(rand.nextInt(keys.size()));
                     api.free(this, section);
+                    // remove section from program's tracking so it no longer holds the reference
+                    section_sizes.remove(section);
                 } else if (action < 140) {
                     int section = ++lastSection;
-                    api.alloc(this, section, sizeSupplier.get());
+                    int newSize = sizeSupplier.get();
+                    api.alloc(this, section, newSize);
+                    // track the newly allocated section in the program
+                    section_sizes.put(section, newSize);
                 } else {
                     interrupt();
                 }
